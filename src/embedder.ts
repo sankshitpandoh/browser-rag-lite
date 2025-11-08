@@ -19,7 +19,8 @@ function isArrayOfArrayNumbers(x: unknown): x is ArrayLike<ArrayLike<number>> {
   const anyObj = x as { length?: unknown; [k: number]: unknown };
   if (typeof anyObj.length !== 'number') return false;
   if (anyObj.length === 0) return true;
-  const first = (anyObj as any)[0];
+  const indexable = anyObj as { [k: number]: unknown };
+  const first = indexable[0];
   return isNumericArrayLike(first);
 }
 

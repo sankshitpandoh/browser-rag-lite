@@ -31,11 +31,18 @@ export function cosineSimilarity(a: Float32Array, b: Float32Array): number {
   return dot / denom;
 }
 
+function isNumericArrayLike(
+  x: ArrayLike<number> | ArrayLike<ArrayLike<number>>,
+): x is ArrayLike<number> {
+  const first = (x as { [k: number]: unknown })[0];
+  return typeof first === 'number' || (x.length as number) === 0;
+}
+
 export function meanPool(matrix: ArrayLike<number> | ArrayLike<ArrayLike<number>>): Float32Array {
   // Supports either a flat vector (returns copy) or a matrix of token vectors
   // If matrix is 1D, return Float32Array copy
-  if (typeof (matrix as any).length === 'number' && typeof (matrix as any)[0] === 'number') {
-    const arr = matrix as ArrayLike<number>;
+  if (isNumericArrayLike(matrix)) {
+    const arr = matrix;
     const out = new Float32Array(arr.length);
     for (let i = 0; i < arr.length; i++) out[i] = arr[i] as number;
     return out;
