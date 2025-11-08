@@ -48,14 +48,13 @@ export function meanPool(matrix: ArrayLike<number> | ArrayLike<ArrayLike<number>
   const firstRow = rows[0] as ArrayLike<number>;
   const numCols = firstRow.length as number;
   const out = new Float32Array(numCols);
-  for (let r = 0; r < numRows; r++) {
-    const row = rows[r] as ArrayLike<number>;
-    for (let c = 0; c < numCols; c++) {
-      out[c] += (row[c] as number);
-    }
-  }
   for (let c = 0; c < numCols; c++) {
-    out[c] /= numRows;
+    let sum = 0;
+    for (let r = 0; r < numRows; r++) {
+      const row = rows[r] as ArrayLike<number>;
+      sum += row[c] as number;
+    }
+    out[c] = sum / numRows;
   }
   return out;
 }
