@@ -10,7 +10,14 @@ module.exports = {
       'ts-jest',
       {
         useESM: true,
-        tsconfig: '<rootDir>/tsconfig.json'
+        diagnostics: false,
+        tsconfig: {
+          extends: './tsconfig.json',
+          compilerOptions: {
+            esModuleInterop: true,
+            types: ['jest']
+          }
+        }
       }
     ]
   },
