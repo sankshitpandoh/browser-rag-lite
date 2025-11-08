@@ -28,7 +28,6 @@ async function loadPipeline(model: string): Promise<FeatureExtractionPipeline> {
   if (!cachedLoader) {
     cachedLoader = (async () => {
       const { pipeline } = await import('@xenova/transformers');
-      // @ts-expect-error types for transformers.js may vary by version
       const pipe = await pipeline('feature-extraction', model);
       return async (text: string | string[]) => pipe(text);
     })();
