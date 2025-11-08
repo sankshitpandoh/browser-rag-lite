@@ -1,0 +1,6 @@
+requirements.md
+
+.cursor/
+node_modules/
+dist/
+coverage/
