@@ -4,13 +4,13 @@ import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 type DocRecord = {
   id?: number;
   text: string;
-  vector: Float32Array;
+  vector: number[];
 };
 
 interface RagDBSchema extends DBSchema {
   docs: {
     key: number;
-    value: DocRecord & { id: number };
+    value: (DocRecord & { id: number });
     indexes: { by_text: string };
   };
 }
@@ -48,7 +48,7 @@ export async function putMany(
     if (!vector) continue;
     // Clone vector to detach from underlying ArrayBuffer mutations
     const vectorClone = new Float32Array(vector);
-    const record: DocRecord = { text, vector: vectorClone };
+    const record: DocRecord = { text, vector: Array.from(vectorClone) };
     await store.add(record as unknown as RagDBSchema['docs']['value']);
   }
   await tx.done;
@@ -62,10 +62,7 @@ export async function getAll(db: IDBPDatabase<RagDBSchema>): Promise<StoredDoc[]
   return all.map((r) => ({
     id: r.id,
     text: r.text,
-    vector:
-      r.vector instanceof Float32Array
-        ? r.vector
-        : new Float32Array(r.vector as unknown as ArrayLike<number>),
+    vector: new Float32Array(r.vector as unknown as ArrayLike<number>),
   }));
 }
 
