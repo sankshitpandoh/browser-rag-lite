@@ -19,15 +19,31 @@ describe('embedder', () => {
   });
 
   it('handles nested array outputs (tokens x dims)', async () => {
-    // Override mock to return nested arrays
-    (jest.requireMock('@xenova/transformers') as any).pipeline = async () => async (_text: string) => {
-      return [
-        [1, 2],
-        [3, 4],
-      ];
-    };
-    const vec = await embed('world', { model: 'Xenova/all-MiniLM-L6-v2', pooling: 'mean', normalize: false });
-    expect(Array.from(vec)).toEqual([2, 3]);
+    await new Promise<void>((resolve, reject) => {
+      jest.isolateModules(async () => {
+        try {
+          jest.resetModules();
+          jest.doMock('@xenova/transformers', () => {
+            return {
+              pipeline: async () => async (_text: string) => [
+                [1, 2],
+                [3, 4],
+              ],
+            };
+          });
+          const fresh = await import('../src/embedder');
+          const vec = await fresh.embed('world', {
+            model: 'Xenova/all-MiniLM-L6-v2',
+            pooling: 'mean',
+            normalize: false,
+          });
+          expect(Array.from(vec)).toEqual([2, 3]);
+          resolve();
+        } catch (e) {
+          reject(e);
+        }
+      });
+    });
   });
 });
 
