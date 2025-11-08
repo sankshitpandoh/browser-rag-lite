@@ -7,6 +7,12 @@ describe('similarity', () => {
     const norm = Math.hypot(...Array.from(n));
     expect(norm).toBeCloseTo(1, 5);
   });
+  it('l2Normalize returns copy for zero vector', () => {
+    const v = new Float32Array([0, 0, 0]);
+    const n = l2Normalize(v);
+    expect(Array.from(n)).toEqual([0, 0, 0]);
+    expect(n).not.toBe(v);
+  });
 
   it('cosineSimilarity basic cases', () => {
     const a = new Float32Array([1, 0, 0]);

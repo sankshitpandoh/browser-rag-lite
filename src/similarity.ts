@@ -1,7 +1,7 @@
 export function l2Normalize(vector: Float32Array): Float32Array {
   let sumSquares = 0;
   for (const v of vector) sumSquares += v * v;
-  const norm = Math.sqrt(sumSquares) || 1;
+  const norm = Math.sqrt(sumSquares);
   if (norm === 0) return vector.slice();
   const out = new Float32Array(vector.length);
   for (const [i, value] of vector.entries()) out[i] = value / norm;

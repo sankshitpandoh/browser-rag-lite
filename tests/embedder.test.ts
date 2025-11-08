@@ -45,6 +45,31 @@ describe('embedder', () => {
       });
     });
   });
+
+  it('falls back to numeric fields if output is a plain object', async () => {
+    await new Promise<void>((resolve, reject) => {
+      jest.isolateModules(async () => {
+        try {
+          jest.resetModules();
+          jest.doMock('@xenova/transformers', () => {
+            return {
+              pipeline: async () => async (_text: string) => ({ a: 1, b: 2, c: 'x' }),
+            };
+          });
+          const fresh = await import('../src/embedder');
+          const vec = await fresh.embed('misc', {
+            model: 'Xenova/all-MiniLM-L6-v2',
+            pooling: 'mean',
+            normalize: false,
+          });
+          expect(Array.from(vec)).toEqual([1, 2]);
+          resolve();
+        } catch (e) {
+          reject(e);
+        }
+      });
+    });
+  });
 });
 
 
