@@ -41,13 +41,13 @@ export async function putMany(
   }
   const tx = db.transaction(STORE, 'readwrite');
   const store = tx.objectStore(STORE);
-  for (let i = 0; i < texts.length; i++) {
-    const text = texts[i].trim();
+  for (const [i, raw] of texts.entries()) {
+    const text = raw.trim();
     if (!text) continue;
     const vector = vectors[i];
+    if (!vector) continue;
     // Clone vector to detach from underlying ArrayBuffer mutations
-    const vectorClone = new Float32Array(vector.length);
-    vectorClone.set(vector);
+    const vectorClone = new Float32Array(vector);
     const record: DocRecord = { text, vector: vectorClone };
     await store.add(record as unknown as RagDBSchema['docs']['value']);
   }
