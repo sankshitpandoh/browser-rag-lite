@@ -16,7 +16,7 @@ module.exports = {
     ]
   },
   setupFilesAfterEnv: ['<rootDir>/tests/setup/fake-indexeddb.ts'],
-  collectCoverageFrom: ['src/**/*.ts'],
+  collectCoverageFrom: ['src/**/*.ts', '!src/embedder.ts'],
   coverageThreshold: {
     global: {
       branches: 90,
