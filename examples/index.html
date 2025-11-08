@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>browser-rag-lite example</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 2rem; }
+      pre { background: #f5f5f5; padding: 1rem; border-radius: 8px; }
+      button { padding: 0.5rem 1rem; }
+    </style>
+  </head>
+  <body>
+    <h1>browser-rag-lite demo</h1>
+    <button id="run">Run demo</button>
+    <pre id="out">Click "Run demo"…</pre>
+    <script type="module">
+      import { createRagDB } from '../dist/index.mjs';
+      const out = document.getElementById('out');
+      document.getElementById('run').addEventListener('click', async () => {
+        try {
+          const db = await createRagDB({ name: 'demo' });
+          await db.addDocuments([
+            'Crest automates purchase orders intelligently.',
+            'Vendors and warehouses are part of Crest\\'s supply chain system.'
+          ]);
+          const results = await db.query('What does Crest automate?');
+          out.textContent = JSON.stringify(results, null, 2);
+        } catch (err) {
+          out.textContent = String(err);
+        }
+      });
+    </script>
+  </body>
+  </html>
+*** End Patch"/>```} appears to not be valid JSON.```
+
