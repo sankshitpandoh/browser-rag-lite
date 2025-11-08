@@ -1,15 +1,10 @@
 export function l2Normalize(vector: Float32Array): Float32Array {
   let sumSquares = 0;
-  for (let i = 0; i < vector.length; i++) {
-    const v = vector[i];
-    sumSquares += v * v;
-  }
+  for (const v of vector) sumSquares += v * v;
   const norm = Math.sqrt(sumSquares) || 1;
   if (norm === 0) return vector.slice();
   const out = new Float32Array(vector.length);
-  for (let i = 0; i < vector.length; i++) {
-    out[i] = vector[i] / norm;
-  }
+  for (const [i, value] of vector.entries()) out[i] = value / norm;
   return out;
 }
 
@@ -20,8 +15,8 @@ export function cosineSimilarity(a: Float32Array, b: Float32Array): number {
   let a2 = 0;
   let b2 = 0;
   for (let i = 0; i < len; i++) {
-    const ai = a[i];
-    const bi = b[i];
+    const ai = a[i]!;
+    const bi = b[i]!;
     dot += ai * bi;
     a2 += ai * ai;
     b2 += bi * bi;
@@ -50,10 +45,11 @@ export function meanPool(matrix: ArrayLike<number> | ArrayLike<ArrayLike<number>
   const rows = matrix as ArrayLike<ArrayLike<number>>;
   const numRows = rows.length as number;
   if (numRows === 0) return new Float32Array(0);
-  const numCols = rows[0].length as number;
+  const firstRow = rows[0] as ArrayLike<number>;
+  const numCols = firstRow.length as number;
   const out = new Float32Array(numCols);
   for (let r = 0; r < numRows; r++) {
-    const row = rows[r];
+    const row = rows[r] as ArrayLike<number>;
     for (let c = 0; c < numCols; c++) {
       out[c] += (row[c] as number);
     }
